@@ -1,5 +1,5 @@
-const CACHE = 'bunista-publication-2';
-const FILES = ["./management.html","./index.html","./membership.html","./site.webmanifest","./404.html","./styles.css?v=4.3.1","./knowledge.js","./studio.css?v=4.3.1","./edition.css?v=4.3.1","./app.html","./script.js","./tools.html","./studio.js","./assistant.html","./about.html","./contact.html","./products.html","./assets/icon-512.png","./assets/logo.png","./assets/app-qr.png","./assets/icon-192.png","./assets/bunista-united-we-grow-premium.jpg"];
+const CACHE = 'bunista-publication-5';
+const FILES = ["./notices.html","./downloads.html","./downloads.js","./management.html","./index.html","./membership.html","./site.webmanifest","./404.html","./styles.css?v=4.5","./knowledge.js","./studio.css?v=4.5","./edition.css?v=4.5","./app.html","./script.js","./tools.html","./studio.js","./assistant.html","./about.html","./contact.html","./products.html","./assets/icon-512.png","./assets/logo.png","./assets/app-qr.png","./assets/icon-192.png","./assets/bunista-united-we-grow-premium.jpg"];
 
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(FILES)));
@@ -21,3 +21,4 @@ self.addEventListener('fetch', event => {
     return request.mode === 'navigate' ? await cache.match('./index.html') || Response.error() : Response.error();
   }));
 });
+

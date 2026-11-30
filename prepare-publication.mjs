@@ -11,7 +11,7 @@ if (!base || base.protocol !== 'https:' || base.search || base.hash || base.user
 
 const pages = [
   'index.html', 'about.html', 'membership.html', 'products.html',
-  'management.html', 'tools.html', 'assistant.html', 'app.html', 'contact.html'
+  'management.html', 'tools.html', 'assistant.html', 'app.html', 'contact.html', 'downloads.html', 'notices.html'
 ];
 const root = new URL('./', import.meta.url);
 const xmlEscape = value => value.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('"', '&quot;');

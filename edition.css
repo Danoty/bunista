@@ -530,3 +530,33 @@ body { overflow-x: clip; }
 @media (max-width: 480px) {
   .footer .footer-grid { grid-template-columns: minmax(0, 1fr); }
 }
+
+.download-library { max-width: 930px; }
+.download-sections { display: flex; flex-wrap: wrap; gap: 8px 12px; padding: 0; margin: 0 0 34px; list-style: none; }
+.download-sections a { display: inline-flex; align-items: center; min-height: 44px; padding: 6px 12px; border-radius: 6px; background: var(--blue-surface); color: var(--accent-ink); font-weight: 700; }
+.download-group { margin-bottom: 38px; }
+.download-group h2 { font: 400 clamp(1.9rem, 4vw, 2.8rem)/1.1 var(--display); margin: 0 0 14px; }
+.download-group ul { margin: 0; padding: 0; list-style: none; border-top: 2px solid var(--crest-gold); }
+.download-group li { border-bottom: 1px solid var(--line); }
+.download-group a { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 8px 18px; padding: 13px 12px; min-height: 50px; font-weight: 700; color: var(--accent-ink); }
+.download-group a:hover { background: var(--blue-surface); }
+.download-format { color: var(--muted); white-space: nowrap; font-weight: 500; font-size: .875rem; }
+.download-format span { color: var(--accent-ink); padding-inline-start: 3px; }
+@media (max-width: 400px) {
+  .download-group a { grid-template-columns: 1fr; gap: 4px; }
+}
+
+.loan-application { margin-bottom: 30px; padding: clamp(18px, 3vw, 34px); background: var(--blue-surface); border-radius: 9px; }
+.loan-application h2 { margin: 0 0 10px; color: var(--text); }
+.loan-application p { margin: 0; max-width: 72ch; }
+.loan-actions { display: flex; flex-wrap: wrap; gap: 4px 16px; align-items: center; }
+.loan-actions .text-link { display: inline-flex; align-items: center; min-height: 44px; padding-top: 0; text-decoration: underline; text-underline-offset: .18em; }
+.form-status { margin: 0; }
+.checklist-body ol { padding-left: 22px; margin: 0; }
+.homepage-notice { display: flex; flex-wrap: wrap; gap: 8px 22px; align-items: center; border-block: 1px solid var(--line); padding: 18px 0; margin-bottom: 28px; }
+.homepage-notice time, .notice-entry time { color: var(--gold-ink); font-weight: 700; }
+.homepage-notice a, .notice-entry a { color: var(--accent-ink); font-weight: 700; text-decoration: underline; text-underline-offset: .18em; }
+.notice-list { max-width: 780px; }
+.notice-entry { border-top: 2px solid var(--crest-gold); padding: clamp(20px, 4vw, 36px); background: var(--white); border-radius: 8px; }
+.notice-entry h2 { font: 400 clamp(1.85rem, 4vw, 2.8rem)/1.1 var(--display); }
+
