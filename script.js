@@ -6,6 +6,18 @@ const drawer = $('#site-drawer');
 const openDrawer = $('.drawer-open');
 const desktop = matchMedia('(width > 1080px)');
 
+if (header) {
+  const updateHeaderHeight = () => {
+    document.documentElement.style.setProperty('--header-height', header.offsetHeight + 'px');
+  };
+  updateHeaderHeight();
+  if ('ResizeObserver' in window) {
+    new ResizeObserver(updateHeaderHeight).observe(header);
+  } else {
+    window.addEventListener('resize', updateHeaderHeight);
+  }
+}
+
 function closeDropdowns(container, except) {
   $$('details[open]', container).forEach(details => {
     if (details !== except) details.open = false;

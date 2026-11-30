@@ -1,2 +1,23 @@
-const CACHE="bunista-publication-1",FILES=["./management.html", "./index.html", "./membership.html", "./site.webmanifest", "./404.html", "./styles.css", "./knowledge.js", "./studio.css", "./edition.css", "./app.html", "./script.js", "./tools.html", "./studio.js", "./assistant.html", "./about.html", "./contact.html", "./products.html", "./assets/icon-512.png", "./assets/logo.png", "./assets/app-qr.png", "./assets/icon-192.png", "./assets/bunista-united-we-grow-premium.jpg"];
-self.addEventListener("install",e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES))));self.addEventListener("activate",e=>e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith("bunista-")&&k!==CACHE).map(k=>caches.delete(k))))));self.addEventListener("fetch",e=>{if(e.request.method!=="GET"||new URL(e.request.url).origin!==location.origin)return;e.respondWith(fetch(e.request).catch(()=>caches.match(e.request).then(r=>r||(e.request.mode==="navigate"?caches.match("./index.html"):Response.error()))));});
+const CACHE = 'bunista-publication-2';
+const FILES = ["./management.html","./index.html","./membership.html","./site.webmanifest","./404.html","./styles.css?v=4.3.1","./knowledge.js","./studio.css?v=4.3.1","./edition.css?v=4.3.1","./app.html","./script.js","./tools.html","./studio.js","./assistant.html","./about.html","./contact.html","./products.html","./assets/icon-512.png","./assets/logo.png","./assets/app-qr.png","./assets/icon-192.png","./assets/bunista-united-we-grow-premium.jpg"];
+
+self.addEventListener('install', event => {
+  event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(FILES)));
+});
+self.addEventListener('activate', event => {
+  event.waitUntil(caches.keys().then(keys => Promise.all(
+    keys.filter(key => key.startsWith('bunista-') && key !== CACHE).map(key => caches.delete(key))
+  )));
+});
+self.addEventListener('fetch', event => {
+  const request = event.request;
+  const url = new URL(request.url);
+  if (request.method !== 'GET' || url.origin !== location.origin) return;
+  event.respondWith(fetch(request).catch(async () => {
+    const cache = await caches.open(CACHE);
+    const options = url.pathname.endsWith('.css') ? { ignoreSearch: true } : undefined;
+    const cached = await cache.match(request, options);
+    if (cached) return cached;
+    return request.mode === 'navigate' ? await cache.match('./index.html') || Response.error() : Response.error();
+  }));
+});
