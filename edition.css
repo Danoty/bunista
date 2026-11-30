@@ -254,7 +254,7 @@ body:has(.site-drawer[open]) { overflow-y: hidden; }
 .footer-logo { max-height: 64px; }
 .float-wa { background: #215d46; width: 46px; height: 46px; font-size: 1.25rem; z-index: 90; }
 .guide input { font: inherit; }
-@media (max-width: 1080px) {
+@media (max-width: 1180px) {
   :root { --container: calc(100% - 44px); }
   .desktop-nav, .masthead-actions { display: none; }
   .drawer-open { display: inline-flex; }
@@ -340,7 +340,7 @@ body:has(.site-drawer[open]) { overflow-y: hidden; }
 }
 .homepage-shortcuts a:hover { background: var(--bg-2); }
 .homepage-shortcuts span { color: var(--blue); }
-@media (max-width: 1080px) {
+@media (max-width: 1180px) {
   .mobile-actions { display: flex; align-items: center; gap: 8px; }
   .masthead-brand img { width: min(212px, 38vw); }
   .mobile-actions :is(.portal-link, .drawer-open) { padding-inline: 10px; gap: 7px; }
@@ -559,4 +559,56 @@ body { overflow-x: clip; }
 .notice-list { max-width: 780px; }
 .notice-entry { border-top: 2px solid var(--crest-gold); padding: clamp(20px, 4vw, 36px); background: var(--white); border-radius: 8px; }
 .notice-entry h2 { font: 400 clamp(1.85rem, 4vw, 2.8rem)/1.1 var(--display); }
+
+
+/* Brochure palette: maritime navy, vivid orange and cream, with Bunista green. */
+:root {
+  --brochure-navy: #162f62;
+  --brochure-orange: #ff9a32;
+  --brochure-cream: #fff2de;
+  --brochure-blue: #eaf0ff;
+  --brochure-accent: #234878;
+}
+html[data-theme="dark"] {
+  --brochure-cream: #3a2d21;
+  --brochure-blue: #1b3054;
+  --brochure-accent: #b7d6ff;
+}
+.top-strip { border-bottom-color: var(--brochure-orange); }
+
+.homepage-shortcuts ul { background: var(--brochure-blue); }
+.homepage-shortcuts li:nth-child(2) { background: var(--brochure-cream); }
+.homepage-shortcuts a, .opening-link { color: var(--brochure-accent); }
+.page-hero, .studio-hero { background: linear-gradient(115deg, var(--brochure-blue), var(--bg) 57%, var(--brochure-cream)); border-bottom-color: var(--brochure-orange); }
+.result-card, .studio-result { background: var(--brochure-navy); }
+.member-faq, .brochure-savings { background: var(--brochure-blue); }
+.loan-application, .homepage-notice { background: var(--brochure-cream); }
+.homepage-notice { padding-inline: 18px; border-left: 4px solid var(--brochure-orange); }
+.brochure-feature {
+  display: grid;
+  grid-template-columns: minmax(105px, 190px) minmax(0, 1fr);
+  gap: clamp(18px, 6vw, 84px);
+  align-items: center;
+  background: var(--brochure-navy);
+  color: #fff8ef;
+  border-top: 5px solid var(--brochure-orange);
+  padding: clamp(20px, 4vw, 54px);
+  border-radius: 16px;
+}
+.brochure-feature img { width: 100%; height: auto; border-radius: 8px; }
+.brochure-feature .kicker { color: #ffc687; }
+.brochure-feature h2 { font: 400 clamp(2.3rem, 5vw, 4.3rem)/1 var(--display); margin: 0 0 14px; }
+.brochure-feature h3 { margin: 24px 0 6px; }
+.brochure-feature p { margin: 0; max-width: 58ch; }
+.brochure-feature .actions { margin-top: 13px; }
+.brochure-feature .btn-primary { background: var(--brochure-orange); color: #192b37; }
+.brochure-feature .btn-secondary { background: transparent; color: #fff8ef; border-color: #bed1f1; }
+.loan-terms small { display: block; font-size: .85rem; margin-top: 4px; color: var(--muted); }
+.loan-application p + p { margin-top: 10px; }
+.notice-entry + .notice-entry { margin-top: 20px; }
+@media (max-width: 600px) {
+  .brochure-feature { grid-template-columns: 1fr; }
+  .brochure-feature img { width: min(145px, 48%); }
+}
+
 

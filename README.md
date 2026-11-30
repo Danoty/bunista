@@ -1,4 +1,4 @@
-# Bunista Digital 4.5
+# Bunista Digital 4.6
 
 ## Publish
 
@@ -38,3 +38,5 @@ The Downloads page lists all 15 unique public PDFs from the [Bunista Downloads p
 ## Member journeys
 
 The general loan PDF is linked on cards whose product appears on the form. For the other products, members are directed to Bunista to confirm the applicable form. The membership guide uses the official PDF checklist and asks members to confirm submission and payment instructions by phone. Review product rates and fees with Bunista before publishing.
+
+The supplied Bunista brochure is the reference for member eligibility, fees and product terms. Its six panels were rearranged as upright portrait pages. The supplied 2021 by-laws amendment PDF is included separately.

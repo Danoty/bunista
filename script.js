@@ -4,7 +4,7 @@ const $$ = (selector, context = document) => [...context.querySelectorAll(select
 const header = $('.site-header');
 const drawer = $('#site-drawer');
 const openDrawer = $('.drawer-open');
-const desktop = matchMedia('(width > 1080px)');
+const desktop = matchMedia('(width > 1180px)');
 
 if (header) {
   const updateHeaderHeight = () => {
@@ -86,21 +86,53 @@ $$('.reveal').forEach(el=>observer?observer.observe(el):el.classList.add('visibl
 const year=$('[data-year]');if(year)year.textContent=new Date().getFullYear();
 
 const years=$('[data-years]');if(years)years.firstChild.textContent=String(new Date().getFullYear()-Number(years.dataset.years));
-if(location.pathname.endsWith('products.html')){
-  const table=$('.table-wrap');if(table){const tools=document.createElement('section');tools.className='container finance-tools reveal visible';tools.id='calculator';tools.innerHTML=`<div class="section-head"><span class="kicker">Smart planning tool</span><h2>Estimate your monthly repayment</h2><p>Choose one of the four supported loan products to estimate repayment using reducing-balance amortisation.</p></div><div class="calculator"><form id="loan-form"><label>Loan amount (KES)<input id="amount" type="number" min="1000" step="1000" value="100000" required></label><label>Loan product<select id="product"><option value="9.75,48">Normal Loan</option><option value="13,48">Super Normal Loan</option><option value="9.75,24">Emergency Loan</option><option value="9.75,48">Home Development Loan</option></select></label><label>Annual interest rate (%)<input id="rate" type="number" value="9.75" readonly></label><label>Repayment period (months)<input id="months" type="range" min="1" max="48" value="24"><output id="month-label">24 months</output></label></form><div class="result-card"><span>Estimated monthly payment</span><strong id="payment" aria-live="polite">KES 0</strong><p class="estimate-note">Indicative estimate. Bunista confirms final eligibility and terms.</p><div><small>Total repayment</small><b id="total">KES 0</b></div><div><small>Estimated interest</small><b id="interest">KES 0</b></div></div></div>`;table.before(tools);const calc=()=>{if(!$('#amount').checkValidity()){['payment','total','interest'].forEach(id=>$('#'+id).textContent='—');return;}const p=+$(`#amount`).value,r=+$(`#rate`).value/1200,n=+$(`#months`).value,m=r?p*r*Math.pow(1+r,n)/(Math.pow(1+r,n)-1):p/n;$('#month-label').value=`${n} months`;$('#payment').textContent=`KES ${Math.round(m).toLocaleString()}`;$('#total').textContent=`KES ${Math.round(m*n).toLocaleString()}`;$('#interest').textContent=`KES ${Math.round(m*n-p).toLocaleString()}`};$('#product').addEventListener('change',()=>{const [rate,max]=$('#product').value.split(',').map(Number);$('#rate').value=rate;$('#months').max=max;$('#months').value=Math.min(+$('#months').value,max);calc()});$$('#loan-form input').forEach(i=>i.addEventListener('input',calc));calc()}
-  const productSelect = $('#product');
-  if (productSelect) {
-    $$('[data-calculator-product]').forEach(link => link.addEventListener('click', () => {
-      const option = [...productSelect.options].find(item => item.text === link.dataset.calculatorProduct);
-      if (!option) return;
-      productSelect.selectedIndex = option.index;
-      productSelect.dispatchEvent(new Event('change'));
-    }));
+const calculatorProducts = window.BUNISTA_LOANS;
+const savingsSection = $('#savings.brochure-savings');
+if (savingsSection && calculatorProducts?.length) {
+  const calculator = document.createElement('section');
+  calculator.className = 'section';
+  calculator.id = 'calculator';
+  calculator.innerHTML = `<div class="container">
+  <div class="section-head"><h2>Estimate your monthly repayment</h2><p>Compare principal and interest using the brochure’s monthly reducing-balance rates. The estimate excludes processing fees, insurance and other upfront deductions.</p></div>
+  <div class="calculator"><form id="loan-form">
+    <label>Loan product<select id="product"></select></label>
+    <label>Loan amount (KES)<input id="amount" type="number" min="1" value="100000" required></label>
+    <label>Monthly interest rate (%)<input id="rate" type="number" readonly></label>
+    <label>Repayment period (months)<input id="months" type="range" min="1" value="12"><output id="month-label"></output></label>
+  </form><div class="result-card"><span>Estimated monthly payment</span><strong id="payment" aria-live="polite">—</strong><p class="estimate-note">Indicative estimate. Bunista confirms final eligibility and terms.</p><div><small>Total repayment</small><b id="total">—</b></div><div><small>Estimated interest</small><b id="interest">—</b></div></div></div></div>`;
+  savingsSection.before(calculator);
+  const select = $('#product');
+  const term = $('#months');
+  const principal = $('#amount');
+  const money = value => 'KES ' + Math.round(value).toLocaleString('en-KE');
+  calculatorProducts.forEach(loan => select.add(new Option(loan.name, loan.name)));
+  function updateRepayment() {
+    const loan = calculatorProducts[select.selectedIndex];
+    const months = Number(term.value);
+    $('#month-label').value = months + ' months';
+    const amount = Number(principal.value);
+    const payment = principal.checkValidity() && Number.isFinite(amount)
+      ? window.bunistaMonthlyRepayment(amount, loan.rate, months)
+      : NaN;
+    $('#payment').textContent = Number.isFinite(payment) ? money(payment) : '—';
+    $('#total').textContent = Number.isFinite(payment) ? money(payment * months) : '—';
+    $('#interest').textContent = Number.isFinite(payment) ? money(payment * months - amount) : '—';
   }
-  if (location.hash === '#calculator') $('#calculator')?.scrollIntoView();
+  function updateProduct() {
+    const loan = calculatorProducts[select.selectedIndex];
+    $('#rate').value = loan.rate;
+    term.max = loan.term;
+    updateRepayment();
+  }
+  select.addEventListener('change', updateProduct);
+  [term, principal].forEach(field => field.addEventListener('input', updateRepayment));
+  $$('[data-calculator-product]').forEach(link => link.addEventListener('click', () => {
+    select.value = link.dataset.calculatorProduct;
+    updateProduct();
+  }));
+  updateProduct();
+  if (location.hash === '#calculator') calculator.scrollIntoView();
 }
-
-
 
 const offlineStatus = $('#offline-status');
 if (offlineStatus) {
@@ -115,3 +147,4 @@ if (printChecklist) {
   printChecklist.hidden = false;
   printChecklist.addEventListener('click', () => window.print());
 }
+
