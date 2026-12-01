@@ -1,4 +1,4 @@
-# Bunista Digital 4.7
+# Bunista Digital 5.3
 
 ## Publish
 
@@ -40,3 +40,10 @@ The Downloads page lists all 15 unique public PDFs from the [Bunista Downloads p
 The general loan PDF is linked on cards whose product appears on the form. For the other products, members are directed to Bunista to confirm the applicable form. The membership guide uses the official PDF checklist and asks members to confirm submission and payment instructions by phone. Review product rates and fees with Bunista before publishing.
 
 The supplied Bunista brochure is the reference for member eligibility, fees and product terms. Its six panels were rearranged as upright portrait pages. The supplied 2021 by-laws amendment PDF is included separately.
+
+## Before going live
+
+- Obtain Bunista sign-off on rates, fees, eligibility, submission instructions and the Member Portal URL. The source-review dates record the brochure and form comparison.
+- On a real Android phone and iPhone, check the Member Portal without entering test credentials, download a PDF, compare loans, use the calculator and find support.
+- Preview the live HTTPS homepage URL in WhatsApp and check its title, description and image. Run the publication preparation command with the confirmed domain first.
+- If Bunista provides an approved team or office photograph, replace the homepage image with the approved asset and update the social image if appropriate.

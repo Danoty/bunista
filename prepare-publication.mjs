@@ -16,7 +16,7 @@ const pages = [
 const root = new URL('./', import.meta.url);
 const xmlEscape = value => value.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('"', '&quot;');
 const urlFor = file => new URL(file === 'index.html' ? './' : file, base).href;
-const image = xmlEscape(new URL('assets/bunista-united-we-grow-premium.jpg', base).href);
+const image = xmlEscape(new URL('assets/bunista-share.jpg', base).href);
 const updates = pages.map(file => {
   const target = new URL(file, root);
   const address = xmlEscape(urlFor(file));

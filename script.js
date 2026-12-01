@@ -126,10 +126,12 @@ if (savingsSection && calculatorProducts?.length) {
   }
   select.addEventListener('change', updateProduct);
   [term, principal].forEach(field => field.addEventListener('input', updateRepayment));
-  $$('[data-calculator-product]').forEach(link => link.addEventListener('click', () => {
+  document.getElementById('main').addEventListener('click', event => {
+    const link = event.target.closest('[data-calculator-product]');
+    if (!link || !calculatorProducts.some(loan => loan.name === link.dataset.calculatorProduct)) return;
     select.value = link.dataset.calculatorProduct;
     updateProduct();
-  }));
+  });
   updateProduct();
   if (location.hash === '#calculator') calculator.scrollIntoView();
 }

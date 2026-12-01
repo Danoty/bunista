@@ -38,3 +38,38 @@ if (library && downloadStatus && /^https?:$/.test(location.protocol)) {
     }
   });
 }
+
+const filter = document.getElementById('find-form');
+if (filter) {
+  const groups = [...document.querySelectorAll('.download-group')];
+  const categories = document.querySelector('nav[aria-label="Download categories"]');
+  const result = document.getElementById('filter-result');
+  const clear = document.getElementById('clear-form-filter');
+  filter.closest('.download-filter').hidden = false;
+  filter.value = new URLSearchParams(location.search).get('form') || '';
+  function filterDocuments() {
+    const terms = filter.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+    let count = 0;
+    for (const group of groups) {
+      const title = group.querySelector('h2').textContent.toLowerCase();
+      const rows = [...group.querySelectorAll('li')];
+      for (const row of rows) {
+        const text = title + ' ' + row.querySelector('a > span').textContent.toLowerCase();
+        row.hidden = !terms.every(term => text.includes(term));
+        if (!row.hidden) count++;
+      }
+      group.hidden = rows.every(row => row.hidden);
+    }
+    categories.hidden = terms.length > 0;
+    clear.hidden = filter.value.length === 0;
+    result.textContent = count ? count + (count === 1 ? ' document' : ' documents') : 'No matching documents. Try a different search.';
+  }
+  filter.addEventListener('input', filterDocuments);
+  clear.addEventListener('click', () => {
+    filter.value = '';
+    filterDocuments();
+    filter.focus();
+  });
+  filterDocuments();
+}
+
